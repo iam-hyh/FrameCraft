@@ -1,3 +1,9 @@
+import auroraSlateImg from '../assets/images/wallpaper_aurora_slate_1798108153820.jpg';
+import botanicalGlassImg from '../assets/images/wallpaper_botanical_glass_1798108153214.jpg';
+import cobaltSilkImg from '../assets/images/wallpaper_cobalt_silk_1798108155089.jpg';
+import emberHorizonImg from '../assets/images/wallpaper_ember_horizon_1798108153662.jpg';
+import travertineLightImg from '../assets/images/wallpaper_travertine_light_1798108156683.jpg';
+import warmDuneImg from '../assets/images/wallpaper_warm_dune_1798108153626.jpg';
 import type {
   AspectRatioPreset,
   DeviceFinish,
@@ -14,42 +20,42 @@ export const STUDIO_WALLPAPERS: WallpaperItem[] = [
   {
     id: 'aurora-slate',
     label: 'Obsidian Wave',
-    src: '/src/assets/images/wallpaper_aurora_slate_1798108153820.jpg',
+    src: auroraSlateImg,
     tone: 'dark',
     accent: '#64748b',
   },
   {
     id: 'cobalt-silk',
     label: 'Cobalt Silk',
-    src: '/src/assets/images/wallpaper_cobalt_silk_1798108155089.jpg',
+    src: cobaltSilkImg,
     tone: 'dark',
     accent: '#3b82f6',
   },
   {
     id: 'ember-horizon',
     label: 'Ember Horizon',
-    src: '/src/assets/images/wallpaper_ember_horizon_1798108153662.jpg',
+    src: emberHorizonImg,
     tone: 'dark',
     accent: '#f97316',
   },
   {
     id: 'warm-dune',
     label: 'Warm Dune',
-    src: '/src/assets/images/wallpaper_warm_dune_1798108153626.jpg',
+    src: warmDuneImg,
     tone: 'light',
     accent: '#d6c2aa',
   },
   {
     id: 'botanical-glass',
     label: 'Sage Glass',
-    src: '/src/assets/images/wallpaper_botanical_glass_1798108153214.jpg',
+    src: botanicalGlassImg,
     tone: 'light',
     accent: '#84a59d',
   },
   {
     id: 'travertine-light',
     label: 'Travertine',
-    src: '/src/assets/images/wallpaper_travertine_light_1798108156683.jpg',
+    src: travertineLightImg,
     tone: 'light',
     accent: '#e6dfd5',
   },
