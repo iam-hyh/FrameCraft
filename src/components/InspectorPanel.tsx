@@ -402,7 +402,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 {DEVICE_OPTIONS.map((d) => (
                   <button
                     key={d.id}
-                    onClick={() => onUpdateState({ device: d.id })}
+                    onClick={() => {
+                      if (d.id === 'glass') {
+                        onUpdateState({
+                          device: d.id,
+                          outerRingWidth: Math.max(state.outerRingWidth, 10),
+                          outerRingOpacity: Math.max(state.outerRingOpacity, 0.22),
+                        });
+                      } else {
+                        onUpdateState({
+                          device: d.id,
+                          outerRingWidth: 0,
+                        });
+                      }
+                    }}
                     className={`truncate rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors ${
                       state.device === d.id ? btnActive : btnInactive
                     }`}
@@ -994,24 +1007,33 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 display={`${state.padding}px`}
                 onChange={(v) => onUpdateState({ padding: v }, false)}
               />
-              <SliderRow
-                label="Outer Ring Width"
-                value={state.outerRingWidth}
-                min={0}
-                max={24}
-                display={`${state.outerRingWidth}px`}
-                onChange={(v) => onUpdateState({ outerRingWidth: v }, false)}
-              />
-              {state.outerRingWidth > 0 && (
-                <SliderRow
-                  label="Outer Ring Opacity"
-                  value={state.outerRingOpacity}
-                  min={0}
-                  max={0.65}
-                  step={0.02}
-                  display={`${Math.round(state.outerRingOpacity * 100)}%`}
-                  onChange={(v) => onUpdateState({ outerRingOpacity: v }, false)}
-                />
+              {(state.device === 'glass' ||
+                state.device === 'safari-dark' ||
+                state.device === 'safari-light' ||
+                state.device === 'chrome-dark' ||
+                state.device === 'chrome-light' ||
+                state.device === 'arc-minimal') && (
+                <>
+                  <SliderRow
+                    label="Outer Ring Width"
+                    value={state.outerRingWidth}
+                    min={0}
+                    max={24}
+                    display={`${state.outerRingWidth}px`}
+                    onChange={(v) => onUpdateState({ outerRingWidth: v }, false)}
+                  />
+                  {state.outerRingWidth > 0 && (
+                    <SliderRow
+                      label="Outer Ring Opacity"
+                      value={state.outerRingOpacity}
+                      min={0}
+                      max={0.65}
+                      step={0.02}
+                      display={`${Math.round(state.outerRingOpacity * 100)}%`}
+                      onChange={(v) => onUpdateState({ outerRingOpacity: v }, false)}
+                    />
+                  )}
+                </>
               )}
             </div>
 

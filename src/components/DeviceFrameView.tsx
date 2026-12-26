@@ -36,15 +36,39 @@ export const DeviceFrameView: React.FC<DeviceFrameViewProps> = ({
 }) => {
   const fin = getFinishById(finish);
 
+  const isGlassFrame = frame === 'glass';
+  const isBrowser =
+    frame === 'safari-dark' ||
+    frame === 'safari-light' ||
+    frame === 'chrome-dark' ||
+    frame === 'chrome-light' ||
+    frame === 'arc-minimal';
+
+  const effectiveRingWidth =
+    frame === 'none'
+      ? 0
+      : isGlassFrame
+      ? Math.max(outerRingWidth, 10)
+      : isBrowser
+      ? outerRingWidth
+      : 0;
+  const effectiveRingOpacity = isGlassFrame
+    ? Math.max(outerRingOpacity, 0.2)
+    : outerRingOpacity;
+
   const ringStyle: React.CSSProperties =
-    outerRingWidth > 0 && outerRingOpacity > 0
+    effectiveRingWidth > 0 && effectiveRingOpacity > 0
       ? {
-          padding: `${outerRingWidth}px`,
-          backgroundColor: `${outerRingColor}${Math.round(outerRingOpacity * 255)
+          padding: `${effectiveRingWidth}px`,
+          backgroundColor: `${outerRingColor}${Math.round(effectiveRingOpacity * 255)
             .toString(16)
             .padStart(2, '0')}`,
-          borderRadius: `${cornerRadius + outerRingWidth}px`,
-          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.22)',
+          borderRadius: `${cornerRadius + effectiveRingWidth}px`,
+          backdropFilter: isGlassFrame ? 'blur(14px) saturate(140%)' : undefined,
+          WebkitBackdropFilter: isGlassFrame ? 'blur(14px) saturate(140%)' : undefined,
+          boxShadow: isGlassFrame
+            ? 'inset 0 1px 0 rgba(255,255,255,0.42), inset 0 0 0 1px rgba(255,255,255,0.28), 0 0 0 1px rgba(0,0,0,0.08)'
+            : 'inset 0 0 0 1px rgba(255,255,255,0.22)',
         }
       : {};
 
@@ -222,12 +246,6 @@ export const DeviceFrameView: React.FC<DeviceFrameViewProps> = ({
     );
   }
 
-  const isBrowser =
-    frame === 'safari-dark' ||
-    frame === 'safari-light' ||
-    frame === 'chrome-dark' ||
-    frame === 'chrome-light' ||
-    frame === 'arc-minimal';
   const isDark =
     frame === 'safari-dark' || frame === 'chrome-dark' || frame === 'arc-minimal';
 

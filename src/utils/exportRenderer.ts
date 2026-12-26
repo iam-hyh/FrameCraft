@@ -517,9 +517,27 @@ function renderDeviceToCanvas(spec: DeviceRenderSpec, shadowMargin: number): {
 } {
   const { frame, img, width, height, state } = spec;
   const finish = getFinishById(state.finish);
+  const isGlassFrame = frame === 'glass';
+  const isBrowserFrame =
+    frame === 'safari-dark' ||
+    frame === 'safari-light' ||
+    frame === 'chrome-dark' ||
+    frame === 'chrome-light' ||
+    frame === 'arc-minimal';
+  const baseRingPx =
+    frame === 'none'
+      ? 0
+      : isGlassFrame
+      ? Math.max(state.outerRingWidth, 10)
+      : isBrowserFrame
+      ? state.outerRingWidth
+      : 0;
+  const ringOpacity = isGlassFrame
+    ? Math.max(state.outerRingOpacity, 0.2)
+    : state.outerRingOpacity;
   const ringW =
-    frame === 'glass' || frame === 'safari-dark' || frame === 'safari-light' || frame === 'chrome-dark' || frame === 'chrome-light' || frame === 'arc-minimal' || frame === 'none'
-      ? Math.max(0, state.outerRingWidth * (Math.min(width, height) / 760))
+    baseRingPx > 0 && ringOpacity > 0
+      ? Math.max(0, baseRingPx * (Math.min(width, height) / 760))
       : 0;
 
   const totalW = Math.ceil(width + (shadowMargin + ringW) * 2);
@@ -719,13 +737,13 @@ function renderDeviceToCanvas(spec: DeviceRenderSpec, shadowMargin: number): {
   }
 
   // Outer glass ring border if configured
-  if (ringW > 0 && state.outerRingOpacity > 0) {
+  if (ringW > 0 && ringOpacity > 0) {
     ctx.save();
-    ctx.globalAlpha = state.outerRingOpacity;
+    ctx.globalAlpha = ringOpacity;
     roundRectPath(ctx, ox - ringW, oy - ringW, width + ringW * 2, height + ringW * 2, scaledR + ringW);
     ctx.fillStyle = state.outerRingColor;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.strokeStyle = isGlassFrame ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.4)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.restore();
