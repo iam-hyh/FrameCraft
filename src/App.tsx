@@ -279,6 +279,12 @@ export default function App() {
     (preset: StudioPreset) => {
       updateState(preset.patch);
       setActiveView('studio');
+      if (
+        preset.category === 'Video' ||
+        (preset.patch.motionPreset && preset.patch.motionPreset !== 'none')
+      ) {
+        setActiveTab('motion');
+      }
       showToast(`Applied "${preset.name}"`);
     },
     [updateState, showToast]
@@ -325,6 +331,10 @@ export default function App() {
         textAlign: s.textAlign,
         textColor: s.textColor,
         textSize: s.textSize,
+        motionPreset: s.motionPreset,
+        motionDuration: s.motionDuration,
+        motionIntensity: s.motionIntensity,
+        motionPlaying: s.motionPreset !== 'none',
       };
       const newPreset: StudioPreset = {
         id: `custom-${Date.now()}`,

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookmarkPlus, Search, Trash2 } from 'lucide-react';
+import { BookmarkPlus, Play, Search, Trash2 } from 'lucide-react';
 import { getGradientById, getWallpaperById } from '../data/presets';
 import type { MockupState, StudioPreset } from '../types/mockup';
 
@@ -13,7 +13,7 @@ interface PresetLibraryViewProps {
   isDark: boolean;
 }
 
-const CATEGORIES = ['All', 'SaaS', 'Mobile', 'Social', 'Editorial', 'Saved'] as const;
+const CATEGORIES = ['All', 'SaaS', 'Mobile', 'Social', 'Editorial', 'Video', 'Saved'] as const;
 
 export const PresetLibraryView: React.FC<PresetLibraryViewProps> = ({
   presets,
@@ -33,7 +33,12 @@ export const PresetLibraryView: React.FC<PresetLibraryViewProps> = ({
 
   const filtered = useMemo(() => {
     return allPresets.filter((p) => {
-      const catOk = category === 'All' || p.category === category;
+      const catOk =
+        category === 'All' ||
+        p.category === category ||
+        (category === 'Video' &&
+          p.patch.motionPreset !== undefined &&
+          p.patch.motionPreset !== 'none');
       const q = search.trim().toLowerCase();
       const searchOk =
         !q ||
@@ -220,6 +225,10 @@ export const PresetLibraryView: React.FC<PresetLibraryViewProps> = ({
               const rx = preset.patch.rotateX ?? 0;
               const ry = preset.patch.rotateY ?? 0;
               const rz = preset.patch.rotateZ ?? 0;
+              const isVideo =
+                preset.category === 'Video' ||
+                (preset.patch.motionPreset !== undefined &&
+                  preset.patch.motionPreset !== 'none');
 
               return (
                 <div
@@ -286,6 +295,15 @@ export const PresetLibraryView: React.FC<PresetLibraryViewProps> = ({
                       </div>
                     </div>
 
+                    {isVideo && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-transform group-hover:scale-110"
+                      >
+                        <Play className="h-3 w-3 translate-x-[1px] fill-current" />
+                      </div>
+                    )}
+
                     {preset.isCustom && (
                       <button
                         onClick={(e) => {
@@ -313,6 +331,12 @@ export const PresetLibraryView: React.FC<PresetLibraryViewProps> = ({
                     </div>
                     <div className="mt-3 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
                       <span>{preset.category}</span>
+                      {isVideo && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{preset.patch.motionDuration ?? 5}s loop</span>
+                        </>
+                      )}
                       <span aria-hidden="true">·</span>
                       <span>
                         {preset.patch.canvasWidth ?? 1600}×

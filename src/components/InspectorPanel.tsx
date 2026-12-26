@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   ASPECT_RATIOS,
+  CURATED_PRESETS,
   DEVICE_FINISHES,
   DEVICE_OPTIONS,
   GRADIENT_PRESETS,
@@ -1378,9 +1379,45 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* ================= MOTION TAB ================= */}
         {activeTab === 'motion' && (
           <div className="space-y-6">
+            {/* One-click Video Presets */}
+            <div className="space-y-2.5">
+              <SectionHeading title="Video Presets" />
+              <div className="grid grid-cols-2 gap-1.5">
+                {CURATED_PRESETS.filter((p) => p.category === 'Video').map((vp) => {
+                  const active =
+                    state.motionPreset === vp.patch.motionPreset &&
+                    state.aspectRatioId === vp.patch.aspectRatioId &&
+                    state.device === vp.patch.device;
+                  return (
+                    <button
+                      key={vp.id}
+                      onClick={() => onUpdateState(vp.patch)}
+                      className={`flex flex-col rounded-lg border px-2.5 py-2 text-left transition-colors ${
+                        active ? btnActive : btnInactive
+                      }`}
+                    >
+                      <span className="truncate text-[11px] font-semibold">
+                        {vp.name}
+                      </span>
+                      <span
+                        className={`mt-0.5 font-mono text-[10px] ${
+                          active ? 'opacity-70' : 'text-zinc-500'
+                        }`}
+                      >
+                        {vp.patch.motionDuration ?? 5}s · {vp.patch.canvasWidth}×
+                        {vp.patch.canvasHeight}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className={`border-t ${divider}`} />
+
             <div className="space-y-2.5">
               <SectionHeading
-                title="Motion Preset"
+                title="Camera Motion"
                 action={
                   state.motionPreset !== 'none' && (
                     <button
@@ -1403,7 +1440,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 }
               />
 
-              <div className="space-y-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
                 {MOTION_PRESETS.map((m) => {
                   const active = state.motionPreset === m.id;
                   return (
@@ -1415,19 +1452,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                           motionPlaying: m.id !== 'none',
                         })
                       }
-                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                      title={m.description}
+                      className={`flex flex-col rounded-lg border px-2.5 py-2 text-left transition-colors ${
                         active ? btnActive : btnInactive
                       }`}
                     >
-                      <div>
-                        <div className="text-[12px] font-semibold">{m.label}</div>
-                        <div
-                          className={`text-[11px] ${
-                            active ? 'opacity-70' : 'text-zinc-500'
-                          }`}
-                        >
-                          {m.description}
-                        </div>
+                      <div className="truncate text-[11px] font-semibold">
+                        {m.label}
+                      </div>
+                      <div
+                        className={`truncate text-[10px] ${
+                          active ? 'opacity-70' : 'text-zinc-500'
+                        }`}
+                      >
+                        {m.description}
                       </div>
                     </button>
                   );

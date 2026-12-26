@@ -22,7 +22,19 @@ export type BackgroundPattern = 'none' | 'dots' | 'grid';
 
 export type ShadowPresetId = 'none' | 'soft' | 'studio' | 'float' | 'hard' | 'glow';
 
-export type MotionPresetId = 'none' | 'float' | 'tilt' | 'zoom' | 'orbit' | 'sweep';
+export type MotionPresetId =
+  | 'none'
+  | 'float'
+  | 'tilt'
+  | 'zoom'
+  | 'orbit'
+  | 'sweep'
+  | 'pendulum'
+  | 'glide-up'
+  | 'dolly-pan'
+  | 'turntable'
+  | 'pulse-pop'
+  | 'isometric-breathe';
 
 export type WatermarkPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
 
@@ -155,7 +167,7 @@ export interface MockupState {
 export interface StudioPreset {
   id: string;
   name: string;
-  category: 'SaaS' | 'Mobile' | 'Social' | 'Editorial' | 'Saved';
+  category: 'SaaS' | 'Mobile' | 'Social' | 'Editorial' | 'Video' | 'Saved';
   description: string;
   isCustom?: boolean;
   patch: Partial<MockupState>;
